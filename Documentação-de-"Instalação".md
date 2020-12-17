@@ -11,6 +11,7 @@ CREATE TABLE public.tb_chat_client (
   status VARCHAR(8),
   msg_lida CHAR(1),
   desativado BOOLEAN,
+  dir_img VARCHAR(200),
   CONSTRAINT "tb_chat_client_GID_MSG_key" UNIQUE(gid_msg),
   CONSTRAINT "tb_chat_client_ID_USUARIO_key" UNIQUE(id_usuario),
   CONSTRAINT tb_chat_client_pkey PRIMARY KEY(id_usuario, gid_msg)
@@ -22,10 +23,11 @@ CREATE TABLE public.tb_chat_grupo_msg (
   id_grupo INTEGER NOT NULL,
   msg BYTEA,
   id_msg_enviada INTEGER NOT NULL,
-  id SERIAL
+  id SERIAL,
+  data DATE,
+  hora TIME(0) WITHOUT TIME ZONE
 ) 
 WITH (oids = false);
-
 
 
 CREATE TABLE public.tb_chat_grupo_participantes (
